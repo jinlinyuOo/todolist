@@ -1,0 +1,17 @@
+import React from "react"
+import TodoList from "./components/TodoList"
+import Header from "./components/Header"
+import "./App.css"
+
+function App() {
+  return (
+    <div className="app">
+      <Header />
+      <div className="container">
+        <TodoList />
+      </div>
+    </div>
+  )
+}
+
+export default App
