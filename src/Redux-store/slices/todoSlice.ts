@@ -36,7 +36,17 @@ const todoSlice = createSlice({
         deleteTodo:(state,action: PayloadAction<number>) => {
             //action.payload 是要删除的待办事项的ID，通过id删除
             state.todos = state.todos.filter(todo => todo.id !== action.payload)
+        },
+        
+        editTodo:(state,action: PayloadAction<Todo>) => {
+            //action.payload 是修改后todo
+            const index = state.todos.findIndex(todo => todo.id === action.payload.id)
+            if(index !== -1) {
+                state.todos[index] = action.payload
+            }
         }
+        
+
     //其他待办功能
 
 
@@ -44,6 +54,6 @@ const todoSlice = createSlice({
     }
 })
 
-export const { addTodo, deleteTodo } = todoSlice.actions
+export const { addTodo, deleteTodo,editTodo } = todoSlice.actions
 
 export default todoSlice.reducer
