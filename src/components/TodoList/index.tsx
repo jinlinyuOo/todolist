@@ -2,41 +2,15 @@ import React from 'react'
 import { Row, Col, Card, Divider } from 'antd'
 import './TodoList.css'
 import TodoItem from './TodoItem'
+import { useSelector } from 'react-redux'
+import type { RootState }  from '../../Redux-store'
 
-const todoItems = [
-    {
-        id: 1,
-        title: "完成项目报告",
-        description: "撰写并提交项目进度报告",
-        completed: false,
-        important: true,
-        date: "2023-04-05"
-    },
-    {
-        id: 2,
-        title: "准备会议材料",
-        description: "整理并打印会议所需资料",
-        completed: true,
-        important: false,
-        date: "2023-04-04"
-    },
-    {
-        id: 3,
-        title: "回复客户邮件",
-        description: "处理客户反馈并回复邮件",
-        completed: false,
-        important: true,
-        date: "2023-04-06"
-    }
-]
 
 const TodoList = () => {
-
+    const todoItems = useSelector((state: RootState) => state.todos.todos)
     const totalCount = todoItems.length
     const completedCount = todoItems.filter(item => item.completed).length
     const importantCount = todoItems.filter(item => item.important).length
-
-
 
     return (
         <div className="todo-list-container">
@@ -69,6 +43,7 @@ const TodoList = () => {
                 {todoItems.map(item => (
                     <TodoItem 
                     key={item.id} 
+                    id={item.id}
                     title={item.title}
                     description={item.description}
                     completed={item.completed}

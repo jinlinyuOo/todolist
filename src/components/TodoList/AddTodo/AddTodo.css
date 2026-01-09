@@ -1,0 +1,98 @@
+/* 添加这个包裹容器的样式 */
+.add-todo-container {
+  max-width: 800px;      /* 和TodoList一样的宽度 */
+  width: 100%;           /* 占满可用空间 */
+  margin: 0 auto;        /* 自动居中 */
+  margin-bottom: 20px;   /* 和下面的TodoList保持间距 */
+}
+
+.add-todo-card {
+  border-radius: 8px !important;
+  border: 1px solid #e8e8e8 !important;
+  width: 100%;           /* 占满包裹容器 */
+}
+
+.add-todo-card .ant-card-head {
+  background-color: #fafafa !important;
+  border-bottom: 1px solid #e8e8e8 !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+
+.add-todo-card .ant-card-head-title {
+  font-weight: 600 !important;
+  color: #333 !important;
+}
+
+.add-todo-form {
+  padding: 10px 0;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-group .ant-input,
+.form-group .ant-input-textarea {
+  border-radius: 4px !important;
+}
+
+.form-group .ant-input:focus,
+.form-group .ant-input-textarea:focus {
+  border-color: #1DA57A !important;
+  box-shadow: 0 0 0 2px rgba(29, 165, 122, 0.1) !important;
+}
+
+.char-count {
+  text-align: right;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #999;
+}
+
+.form-actions {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.form-actions .ant-btn-primary {
+  background-color: #1DA57A !important;
+  border-color: #1DA57A !important;
+  border-radius: 4px !important;
+}
+
+.form-actions .ant-btn-primary:hover {
+  background-color: #36c277 !important;
+  border-color: #36c277 !important;
+}
+
+.usage-tips {
+  margin-top: 20px;
+  padding: 12px;
+  background-color: #f6ffed;
+  border-radius: 4px;
+  border-left: 4px solid #52c41a;
+}
+
+.usage-tips p {
+  margin: 0 0 8px 0;
+  font-weight: 500;
+  color: #333;
+}
+
+.usage-tips ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #666;
+}
+
+.usage-tips li {
+  margin-bottom: 4px;
+  font-size: 14px;
+}

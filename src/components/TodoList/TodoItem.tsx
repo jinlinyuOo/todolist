@@ -6,8 +6,10 @@ import {
     StarOutlined
 } from '@ant-design/icons'
 import './TodoList.css'
+import DeleteTodo from "./DeleteTodo"
 
 interface TodoItemProps {
+    id: number
     title: string
     description: string
     completed: boolean
@@ -15,22 +17,36 @@ interface TodoItemProps {
     date: string
 }
 
-const TodoItem = ({ title, description, completed, important, date }: TodoItemProps) => {
-    
+const TodoItem = ({ 
+    id,
+    title, 
+    description, 
+    completed, 
+    important, 
+    date,
+}: TodoItemProps) => {
     
     return (
         <Card className={`todo-item ${completed ? 'completed' : ''}`}>
             <div className="item-content">
                 <div className="item-header">
-                    <Space>
-                        {completed ? (
-                            <CheckCircleOutlined className="completed-icon" />
-                        ) : (
-                            <ClockCircleOutlined className="pending-icon" />
-                        )}
-                        <h3 className="item-title">{title}</h3>
-                        {important && <StarOutlined className="important-icon" />}
-                    </Space>
+                    <div className="item-title-section">
+                        <Space>
+                            {completed ? (
+                                <CheckCircleOutlined className="completed-icon" />
+                            ) : (
+                                <ClockCircleOutlined className="pending-icon" />
+                            )}
+                            <h3 className="item-title">{title}</h3>
+                            {important && <StarOutlined className="important-icon" />}
+                        </Space>
+                    </div>
+                    <div className="item-actions">
+                        <DeleteTodo
+                            todoId={id}
+                            todoTitle={title}
+                        /> 
+                    </div>
                 </div>
 
                 <p className="item-description">{description}</p>
