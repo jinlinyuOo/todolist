@@ -1,11 +1,11 @@
-// import React from "react"
+import React from "react"
 import { Card, Tag, Space} from 'antd'
 import { 
     ClockCircleOutlined, 
     CheckCircleOutlined,
     StarOutlined
 } from '@ant-design/icons'
-import styles from "./TodoList.module.less"
+import './TodoList.css'
 
 interface TodoItemProps {
     title: string
@@ -19,27 +19,27 @@ const TodoItem = ({ title, description, completed, important, date }: TodoItemPr
     
     
     return (
-        <Card className={`${styles.todoItem} ${completed ? styles.completed : ''}`}>
-            <div className={styles.itemContent}>
-                <div className={styles.itemHeader}>
+        <Card className={`todo-item ${completed ? 'completed' : ''}`}>
+            <div className="item-content">
+                <div className="item-header">
                     <Space>
                         {completed ? (
-                            <CheckCircleOutlined className={styles.completedIcon} />
+                            <CheckCircleOutlined className="completed-icon" />
                         ) : (
-                            <ClockCircleOutlined className={styles.pendingIcon} />
+                            <ClockCircleOutlined className="pending-icon" />
                         )}
-                        <h3 className={styles.title}>{title}</h3>
-                        {important && <StarOutlined className={styles.importantIcon} />}
+                        <h3 className="item-title">{title}</h3>
+                        {important && <StarOutlined className="important-icon" />}
                     </Space>
                 </div>
 
-                <p className={styles.description}>{description}</p>
+                <p className="item-description">{description}</p>
 
-                <div className={styles.itemFooter}>
+                <div className="item-footer">
                     <Tag color={completed ? "success" : "processing"}>
                         {completed ? "已完成" : "进行中"}
                     </Tag>
-                    <span className={styles.date}>
+                    <span className="item-date">
                         <ClockCircleOutlined /> {date}  
                     </span>
                 </div>

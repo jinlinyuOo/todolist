@@ -1,6 +1,6 @@
-// import React from 'react'
+import React from 'react'
 import { Row, Col, Card, Divider } from 'antd'
-import styles from './TodoList.module.less'
+import './TodoList.css'
 import TodoItem from './TodoItem'
 
 const todoItems = [
@@ -39,25 +39,25 @@ const TodoList = () => {
 
 
     return (
-        <div className={styles.todoListContainer}>
-            <Card className={styles.statsCard}>
+        <div className="todo-list-container">
+            <Card className="stats-card">
                 <Row gutter={16}>
                     <Col span={8}>
-                        <div className={styles.statItem}>
-                            <div className={styles.statNumber}>{totalCount}</div>
-                            <div className={styles.statLabel}>总任务数</div>
+                        <div className="stat-item">
+                            <div className="stat-number">{totalCount}</div>
+                            <div className="stat-label">总任务数</div>
                         </div>
                     </Col>
                     <Col span={8}>
-                        <div className={styles.statItem}>
-                            <div className={styles.statNumber}>{completedCount}</div>
-                            <div className={styles.statLabel}>已完成任务</div>
+                        <div className="stat-item">
+                            <div className="stat-number">{completedCount}</div>
+                            <div className="stat-label">已完成任务</div>
                         </div>
                     </Col>
                     <Col span={8}>
-                        <div className={styles.statItem}>
-                            <div className={styles.statNumber}>{importantCount}</div>
-                            <div className={styles.statLabel}>重要任务</div>
+                        <div className="stat-item">
+                            <div className="stat-number">{importantCount}</div>
+                            <div className="stat-label">重要任务</div>
                         </div>
                     </Col>
                 </Row>
@@ -65,7 +65,7 @@ const TodoList = () => {
 
             <Divider>今日待办事项</Divider>
 
-            <div className={styles.todoItems}>
+            <div className="todo-items">
                 {todoItems.map(item => (
                     <TodoItem 
                     key={item.id} 
@@ -78,7 +78,7 @@ const TodoList = () => {
                 ))}
             </div>
             
-            <div className={styles.hint}>
+            <div className="hint-box">
                 提示：点击任务可以标记完成，点击星星标记重要
             </div>
         </div>

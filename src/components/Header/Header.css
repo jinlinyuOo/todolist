@@ -1,18 +1,22 @@
-.header {
+.app-header {
   background: linear-gradient(135deg, #1DA57A 0%, #36c277 100%) !important;
   padding: 20px 50px !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  height: auto !important;
+  line-height: normal !important;
 }
 
-.title {
+.header-title {
   color: white !important;
   margin: 0 !important;
   text-align: center;
+  font-weight: 600 !important;
 }
 
-.subtitle {
-  color: rgba(255, 255, 255, 0.8);
+.header-subtitle {
+  color: rgba(255, 255, 255, 0.9);
   text-align: center;
   font-size: 16px;
-  margin-top: 5px;
+  margin-top: 8px;
+  font-weight: 400;
 }
